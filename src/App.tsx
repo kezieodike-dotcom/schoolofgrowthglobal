@@ -7,6 +7,8 @@ import { useLegacyNavigate } from './lib/legacyNav';
 import { HomeView } from './views/HomeView';
 import { CourseDetailView } from './views/CourseDetailView';
 import { ProfessionalCourseView } from './views/ProfessionalCourseView';
+import { AICourseView } from './views/AICourseView';
+import { AI_GENERATIVE_COURSE } from './data/aiGenerativeCourse';
 import { isProfessionalCourseId } from './data/professionalCourses';
 import { StudentDashboardView } from './views/StudentDashboardView';
 import { CourseInvitationView } from './views/CourseInvitationView';
@@ -60,6 +62,7 @@ const HomeRoute: React.FC = () => <HomeView onNavigate={useLegacyNavigate()} />;
 const CourseDetailRoute: React.FC = () => {
   const { courseId } = useParams();
   const navigate = useLegacyNavigate();
+  if (courseId === AI_GENERATIVE_COURSE.id) return <AICourseView />;
   return isProfessionalCourseId(courseId) ? <ProfessionalCourseView /> : <CourseDetailView onNavigate={navigate} />;
 };
 const PortalRoute: React.FC = () => <StudentPortalView fallback={<StudentDashboardView onNavigate={useLegacyNavigate()} />} />;

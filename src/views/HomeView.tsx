@@ -4,6 +4,8 @@ import { ViewType } from '../types';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { GlobalFlagMarquee } from '../components/GlobalFlagMarquee';
 import { ProfessionalCoursesSection } from '../components/ProfessionalCoursesSection';
+import { AICourseFeature } from '../components/AICourseFeature';
+import { AI_GENERATIVE_COURSE_URL } from '../data/aiGenerativeCourse';
 import { FACULTY_MEMBERS } from '../data/mockData';
 import { useContentCollection } from '../lib/useContent';
 import { useApprovedExperts } from '../lib/useApprovedExperts';
@@ -122,6 +124,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </Link>
               </div>
 
+              <Link to={AI_GENERATIVE_COURSE_URL} className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 text-sm font-semibold text-amber-100 underline decoration-white/30 underline-offset-4 hover:decoration-current lg:text-amber-800 lg:decoration-amber-300">
+                <span>Explore our Artificial Intelligence and Generative AI course</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+
               {/* Quick stats trust indicators */}
               <div className="mx-auto grid w-full max-w-[38rem] grid-cols-2 gap-4 border-t border-white/20 pt-6 text-center text-slate-200/78 sm:grid-cols-3 sm:gap-6 lg:border-slate-200 lg:pt-8 lg:text-slate-500">
                 <div>
@@ -183,6 +189,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       </section>
 
       <ProfessionalCoursesSection includeLeadership />
+      <AICourseFeature />
 
       {/* Interactive Growth AI Teaser Section */}
       <section className="border-y border-slate-200 bg-slate-100 py-12 sm:py-16">

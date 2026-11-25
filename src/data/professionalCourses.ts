@@ -1,4 +1,5 @@
 import { SPECIALIST_COURSES } from './specialistCourses.js';
+import { AI_GENERATIVE_COURSE } from './aiGenerativeCourse.js';
 
 export interface ProfessionalCourse {
   id: string;
@@ -65,6 +66,7 @@ export const PROFESSIONAL_COURSES = [
     outcomes: ['Apply professional ethics to everyday workplace decisions', 'Recognise conflicts of interest and protect confidentiality', 'Respond appropriately to misconduct and workplace concerns', 'Strengthen accountability and responsible use of resources'],
   },
   ...SPECIALIST_COURSES,
+  AI_GENERATIVE_COURSE,
 ] as const satisfies readonly ProfessionalCourse[];
 
 export type ProfessionalCourseId = typeof PROFESSIONAL_COURSES[number]['id'];

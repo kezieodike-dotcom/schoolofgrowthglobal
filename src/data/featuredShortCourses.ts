@@ -1,6 +1,7 @@
 import { LEADERSHIP_COURSES, type LeadershipCourseId } from './leadershipPricing';
 import { leadershipCoursePreviews } from './leadershipCoursePreviews';
 import { PROFESSIONAL_COURSES } from './professionalCourses';
+import { AI_GENERATIVE_COURSE } from './aiGenerativeCourse';
 
 function leadershipCard(id: LeadershipCourseId) {
   const course = LEADERSHIP_COURSES.find(course => course.id === id)!;
@@ -12,7 +13,9 @@ const originalProfessionalIds = new Set<string>([
   'customer-relationship-service-excellence',
   'professional-ethics-workplace-integrity',
 ]);
-const professionalCards = PROFESSIONAL_COURSES.map(course => ({
+// The combined AI course has its own homepage feature immediately below this
+// collection; keep it in the main catalogue without repeating its homepage card.
+const professionalCards = PROFESSIONAL_COURSES.filter(course => course.id !== AI_GENERATIVE_COURSE.id).map(course => ({
   ...course, kind: 'professional' as const, detailsUrl: `/courses/${course.id}`,
 }));
 
