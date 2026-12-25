@@ -94,7 +94,12 @@ export const CoursesView: React.FC = () => {
     return matchLevel && matchSchool && matchQuery;
   });
 
-  const cohortCourses = courses.filter(isCohortCourse);
+  const cohortCourses = courses
+    .filter(isCohortCourse)
+    .sort((a, b) =>
+      COHORT_COURSE_IDS.indexOf(a.id as (typeof COHORT_COURSE_IDS)[number]) -
+      COHORT_COURSE_IDS.indexOf(b.id as (typeof COHORT_COURSE_IDS)[number])
+    );
   const specializedCourses = courses.filter((course) => !isCohortCourse(course));
   const foundationCourse = managedCourses.items.find((course) => course.id === 'growth-foundation-cohort');
   const foundationIntensivePlan = fastTrackPlanFor('mini');
@@ -257,7 +262,15 @@ export const CoursesView: React.FC = () => {
         imageSrc="/scenes/bootcamp-team.jpg"
       />
 
-      <ProfessionalCoursesSection />
+      <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8">
+        <a
+          href="#cohort-programs"
+          className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-950 shadow-sm transition-colors hover:bg-amber-100 sm:px-5"
+        >
+          <span>Looking for a cohort? Explore our cohort programmes first.</span>
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
 
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link to="/courses/leadership" className="mb-6 flex min-h-11 flex-wrap items-center justify-between gap-3 border-y border-slate-200 py-3 text-sm font-bold text-amber-800 hover:text-slate-950">
@@ -359,7 +372,7 @@ export const CoursesView: React.FC = () => {
         </div>
 
         {cohortCourses.length > 0 && (
-          <section className="mb-12">
+          <section id="cohort-programs" className="mb-12 scroll-mt-24">
             <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
               <div>
                 <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-700">
@@ -406,6 +419,8 @@ export const CoursesView: React.FC = () => {
             </div>
           </section>
         )}
+
+        <ProfessionalCoursesSection />
 
         {(specializedCourses.length > 0 || intensiveCourses.length > 0) && (
           <section>

@@ -7,12 +7,12 @@ import { PLANS, hasCourseAccess, hasMentorshipAccess } from '../lib/pricing.js';
 
 const id = 'artificial-intelligence-generative-ai';
 
-test('one 20000-naira AI payment opens all six modules and restores the same course entitlement', async t => {
+test('one 10000-naira AI payment opens all six modules and restores the same course entitlement', async t => {
   const course = PROFESSIONAL_COURSES.find(course => String(course.id) === id);
   assert.ok(course, 'The combined AI course must be registered for checkout and the student dashboard');
   assert.equal(course.moduleCount, 6);
   const plan = PLANS[course.id];
-  assert.equal(plan.amountKobo, 2_000_000);
+  assert.equal(plan.amountKobo, 1_000_000);
   assert.equal(plan.kind, 'individual-course');
   const previous = { PAYSTACK_SECRET_KEY: process.env.PAYSTACK_SECRET_KEY, SUPABASE_URL: process.env.SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY };
   process.env.PAYSTACK_SECRET_KEY = 'ai-fixture-secret';
@@ -58,7 +58,7 @@ test('one 20000-naira AI payment opens all six modules and restores the same cou
   assert.equal(charge, undefined);
   ready = true;
   assert.equal((await initialize()).status, 200);
-  assert.equal(charge.amount, 2_000_000, 'The server must ignore client-supplied prices');
+  assert.equal(charge.amount, 1_000_000, 'The server must ignore client-supplied prices');
   assert.equal(charge.metadata.plan, id);
   assert.equal((await get('/payments/verify/underpaid')).status, 422);
   const verified = await get('/payments/verify/ai-paid-fixture');

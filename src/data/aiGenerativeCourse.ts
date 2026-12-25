@@ -15,7 +15,7 @@ export const AI_GENERATIVE_COURSE = {
   category: 'AI & generative AI',
   faculty: 'Faculty of Digital Technology, Artificial Intelligence and Innovation',
   schoolId: 'artificial-intelligence',
-  feeNaira: 20000,
+  feeNaira: 10000,
   hours: 'Self-paced learning',
   moduleCount: 6,
   questionCount: 62,
