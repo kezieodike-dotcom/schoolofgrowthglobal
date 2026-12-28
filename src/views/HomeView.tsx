@@ -189,42 +189,52 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      <section aria-labelledby="home-growth-foundation-heading" className="border-y border-amber-200 bg-[#fff8eb] py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-800">Main package · Level 1</p>
-              <h2 id="home-growth-foundation-heading" className="mt-2 font-serif text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">Start with Growth Foundation</h2>
+      <section aria-labelledby="home-growth-foundation-heading" className="relative isolate overflow-hidden border-y border-amber-400/20 bg-slate-950 py-16 sm:py-20 lg:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.13),transparent_52%)]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-amber-200">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-300" /> Main package <span className="text-amber-500/70">/</span> Level 1
+              </p>
+              <h2 id="home-growth-foundation-heading" className="mt-4 font-serif text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Start with <span className="text-amber-300">Growth Foundation</span>
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+                Build practical skills for your personal growth, career and next opportunity.
+              </p>
             </div>
-            <Link to="/courses" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-amber-900 hover:underline">
+            <Link to="/courses" className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold text-amber-200 transition-colors hover:text-white">
               Explore cohort programmes <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <article className="grid overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-            <Link to={`/courses/${FOUNDATION_COURSE.id}`} aria-label={`Explore ${FOUNDATION_COURSE.title}`} className="relative min-h-56 overflow-hidden bg-slate-200 sm:min-h-72 lg:min-h-full">
-              <img src={FOUNDATION_COURSE.heroImage} alt="Learners working together in a practical growth programme" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-slate-900 shadow-sm">Cohort programme</span>
+          <article className="grid overflow-hidden rounded-2xl border border-amber-300/25 bg-slate-900 shadow-[0_24px_64px_-30px_rgba(245,158,11,0.24)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+            <Link to={`/courses/${FOUNDATION_COURSE.id}`} aria-label={`Explore ${FOUNDATION_COURSE.title}`} className="group relative min-h-64 overflow-hidden bg-slate-800 sm:min-h-80 lg:min-h-[30rem]">
+              <img src={FOUNDATION_COURSE.heroImage} alt="Learners working together in a practical growth programme" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]" />
+              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/5 to-slate-950/10" />
+              <span className="absolute left-5 top-5 rounded-full border border-white/70 bg-white/95 px-3.5 py-2 text-xs font-bold text-slate-900 shadow-sm">Cohort programme</span>
+              <span className="absolute bottom-5 left-5 right-5 text-sm font-semibold tracking-wide text-white sm:text-base">Personal growth · Career readiness · Digital capability</span>
             </Link>
-            <div className="flex flex-col p-5 sm:p-8 lg:p-10">
-              <p className="text-xs font-semibold uppercase tracking-wider text-amber-800">{FOUNDATION_COURSE.schoolName}</p>
-              <h3 className="mt-3 font-serif text-2xl font-bold leading-tight text-slate-950 sm:text-3xl">{FOUNDATION_COURSE.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">{FOUNDATION_COURSE.description}</p>
+            <div className="flex min-w-0 flex-col p-5 sm:p-8 lg:p-10">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-300">{FOUNDATION_COURSE.schoolName}</p>
+              <h3 className="mt-3 font-serif text-2xl font-bold leading-tight text-white sm:text-3xl">{FOUNDATION_COURSE.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-300">{FOUNDATION_COURSE.description}</p>
               <div className="mt-5 flex flex-wrap gap-2" aria-label="Course module previews">
-                {FOUNDATION_COURSE.modules.slice(0, 4).map(module => <span key={module.title} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-700">{module.title}</span>)}
-                <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900">{FOUNDATION_COURSE.modules.length} modules</span>
+                {FOUNDATION_COURSE.modules.slice(0, 4).map(module => <span key={module.title} className="rounded-full border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200">{module.title}</span>)}
+                <span className="rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1.5 text-xs font-bold text-amber-200">+{FOUNDATION_COURSE.modules.length - 4} more modules</span>
               </div>
-              <div className="mt-7 flex flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="mt-7 flex flex-col gap-5 border-t border-white/10 pt-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">One-time course fee</p>
-                  <p className="mt-1 text-3xl font-bold tracking-tight text-slate-950">{formatNaira(PLANS.mini.amountKobo)}</p>
-                  <p className="mt-1 text-xs text-slate-600">Self-paced learning · Certificate included</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">One-time course fee</p>
+                  <p className="mt-1 text-3xl font-bold tracking-tight text-white">{formatNaira(PLANS.mini.amountKobo)}</p>
+                  <p className="mt-1 text-xs text-slate-400">Self-paced learning <span className="mx-1 text-amber-400">·</span> Certificate included</p>
                 </div>
-                <div className="flex flex-col gap-2 sm:min-w-44">
-                  <Link to="/checkout/mini" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">
+                <div className="flex flex-col gap-2 sm:min-w-48">
+                  <Link to="/checkout/mini" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
                     Enrol in Growth Foundation <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                  <Link to={`/courses/${FOUNDATION_COURSE.id}`} className="inline-flex min-h-10 items-center justify-center text-sm font-semibold text-slate-700 hover:text-amber-800">View course details</Link>
+                  <Link to={`/courses/${FOUNDATION_COURSE.id}`} className="inline-flex min-h-10 items-center justify-center text-sm font-semibold text-slate-300 transition-colors hover:text-white">View course details</Link>
                 </div>
               </div>
             </div>
