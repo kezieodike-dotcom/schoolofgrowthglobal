@@ -103,7 +103,7 @@ test('professional checkout verifies payment, hides instructor data, and persist
   assert.ok(records.size>0);
   for (const specialist of SPECIALIST_COURSES) {
     assert.equal((await post('/payments/initialize', { plan: specialist.id, email: 'buyer@example.test', amount: 1 })).status, 200);
-    assert.equal(charge.amount, 1_500_000, specialist.id);
+    assert.equal(charge.amount, specialist.feeNaira * 100, specialist.id);
     assert.equal(charge.metadata.plan, specialist.id);
     const paid = await get('/payments/verify/specialist-' + specialist.id);
     assert.equal(paid.status, 200);

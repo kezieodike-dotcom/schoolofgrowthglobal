@@ -95,7 +95,7 @@ test('individual checkout, verification and protected lessons work with private 
   const init = await post('/payments/initialize', { plan: 'leadership-001', email: 'buyer@example.com', amount: 1, deliveryMode: 'Live class' });
   assert.equal(init.status, 200);
   const captured = charge as { amount: number; currency: string; metadata: Record<string, string> } | null;
-  assert.equal(captured?.amount, 1_500_000);
+  assert.equal(captured?.amount, 1_000_000);
   assert.equal(captured?.currency, 'NGN');
   assert.equal(captured?.metadata.deliveryMode, 'Self-paced learning');
   assert.equal((await get('/payments/verify/fixture-wrong')).status, 422);

@@ -6,7 +6,8 @@ import { GlobalFlagMarquee } from '../components/GlobalFlagMarquee';
 import { ProfessionalCoursesSection } from '../components/ProfessionalCoursesSection';
 import { AICourseFeature } from '../components/AICourseFeature';
 import { AI_GENERATIVE_COURSE_URL } from '../data/aiGenerativeCourse';
-import { FACULTY_MEMBERS } from '../data/mockData';
+import { FACULTY_MEMBERS, FOUNDATION_COURSE } from '../data/mockData';
+import { formatNaira, PLANS } from '../lib/pricing';
 import { useContentCollection } from '../lib/useContent';
 import { useApprovedExperts } from '../lib/useApprovedExperts';
 import { buildLeadershipBoard } from '../lib/leadershipBoard';
@@ -185,6 +186,49 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
               </p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="home-growth-foundation-heading" className="border-y border-amber-200 bg-[#fff8eb] py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-800">Main package · Level 1</p>
+              <h2 id="home-growth-foundation-heading" className="mt-2 font-serif text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">Start with Growth Foundation</h2>
+            </div>
+            <Link to="/courses" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-amber-900 hover:underline">
+              Explore cohort programmes <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <article className="grid overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+            <Link to={`/courses/${FOUNDATION_COURSE.id}`} aria-label={`Explore ${FOUNDATION_COURSE.title}`} className="relative min-h-56 overflow-hidden bg-slate-200 sm:min-h-72 lg:min-h-full">
+              <img src={FOUNDATION_COURSE.heroImage} alt="Learners working together in a practical growth programme" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-slate-900 shadow-sm">Cohort programme</span>
+            </Link>
+            <div className="flex flex-col p-5 sm:p-8 lg:p-10">
+              <p className="text-xs font-semibold uppercase tracking-wider text-amber-800">{FOUNDATION_COURSE.schoolName}</p>
+              <h3 className="mt-3 font-serif text-2xl font-bold leading-tight text-slate-950 sm:text-3xl">{FOUNDATION_COURSE.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600">{FOUNDATION_COURSE.description}</p>
+              <div className="mt-5 flex flex-wrap gap-2" aria-label="Course module previews">
+                {FOUNDATION_COURSE.modules.slice(0, 4).map(module => <span key={module.title} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-700">{module.title}</span>)}
+                <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900">{FOUNDATION_COURSE.modules.length} modules</span>
+              </div>
+              <div className="mt-7 flex flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">One-time course fee</p>
+                  <p className="mt-1 text-3xl font-bold tracking-tight text-slate-950">{formatNaira(PLANS.mini.amountKobo)}</p>
+                  <p className="mt-1 text-xs text-slate-600">Self-paced learning · Certificate included</p>
+                </div>
+                <div className="flex flex-col gap-2 sm:min-w-44">
+                  <Link to="/checkout/mini" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">
+                    Enrol in Growth Foundation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link to={`/courses/${FOUNDATION_COURSE.id}`} className="inline-flex min-h-10 items-center justify-center text-sm font-semibold text-slate-700 hover:text-amber-800">View course details</Link>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 

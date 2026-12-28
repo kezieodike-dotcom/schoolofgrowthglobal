@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { RequestHandler } from 'express';
 import { isPaidCourseId, type PaidCourseId } from '../data/paidCourseCatalogue.js';
 import { isProfessionalCourseId } from '../data/professionalCourses.js';
-import { CURRENCY, PLANS } from '../lib/pricing.js';
+import { CURRENCY, isValidPlanPaymentAmount } from '../lib/pricing.js';
 import { paystackSecretKey } from './paystackEnv.js';
 import { readLearningRecord } from './learningStorage.js';
 import type { ComplimentaryGrant } from './complimentaryAccess.js';
@@ -11,7 +11,7 @@ export function isLeadershipPayment(id: PaidCourseId, reference: string, tx: {
   status: string; reference: string; amount: number; currency: string; domain?: string;
   customer?: { email?: string }; metadata?: { plan?: string; itemKind?: string } | null;
 }, production: boolean): boolean {
-  return PLANS[id].amountKobo > 0 && tx.status === 'success' && tx.reference === reference && tx.amount === PLANS[id].amountKobo &&
+  return tx.status === 'success' && tx.reference === reference && isValidPlanPaymentAmount(id, tx.amount) &&
     tx.currency === CURRENCY && (!production || tx.domain === 'live') && Boolean(tx.customer?.email?.trim()) &&
     tx.metadata?.itemKind === 'plan' && tx.metadata.plan === id;
 }

@@ -5,8 +5,8 @@ import { PLANS, entitlementFor, hasCourseAccess, hasMentorshipAccess, isPlanCode
 import { isReadyLeadershipCourse } from '../server/leadershipCourseStore.js';
 import { issueLeadershipAccess, readLeadershipAccess, isLeadershipPayment } from '../server/leadershipAccess.js';
 
-test('the 19 individual courses use the PDF fees, in order', () => {
-  assert.deepEqual(LEADERSHIP_COURSES.map(course => course.feeNaira), [15000, 15000, 15000, 20000, 25000, 20000, 15000, 15000, 20000, 20000, 20000, 15000, 20000, 15000, 25000, 20000, 25000, 15000, 20000]);
+test('the 19 individual courses use their current fees, in order', () => {
+  assert.deepEqual(LEADERSHIP_COURSES.map(course => course.feeNaira), [10000, 15000, 15000, 20000, 25000, 10000, 15000, 15000, 20000, 20000, 20000, 15000, 20000, 15000, 25000, 20000, 25000, 15000, 20000]);
   assert.equal(new Set(LEADERSHIP_COURSES.map(course => course.id)).size, 19);
   assert.equal(LEADERSHIP_COURSES[13].title, 'Emotional Intelligence in Leadership');
   assert.equal(LEADERSHIP_COURSES.at(-1)?.title, 'Leadership Legacy and Succession');
@@ -35,8 +35,9 @@ test('only a published, usable LMS file for the exact catalogue ID is ready', ()
 });
 
 test('leadership payments must be successful, exact, and live in production', () => {
-  const tx = { status: 'success', amount: 1500000, currency: 'NGN', domain: 'live', reference: 'reference-001', customer: { email: 'student@example.com' }, metadata: { itemKind: 'plan', plan: 'leadership-001' } };
+  const tx = { status: 'success', amount: 1000000, currency: 'NGN', domain: 'live', reference: 'reference-001', customer: { email: 'student@example.com' }, metadata: { itemKind: 'plan', plan: 'leadership-001' } };
   assert.equal(isLeadershipPayment('leadership-001', tx.reference, tx, true), true);
+  assert.equal(isLeadershipPayment('leadership-001', tx.reference, { ...tx, amount: 1_500_000 }, true), true);
   for (const invalid of [{ ...tx, amount: 1 }, { ...tx, currency: 'USD' }, { ...tx, domain: 'test' }, { ...tx, status: 'pending' }, { ...tx, metadata: { itemKind: 'donation', plan: tx.metadata.plan } }]) {
     assert.equal(isLeadershipPayment('leadership-001', tx.reference, invalid, true), false);
   }

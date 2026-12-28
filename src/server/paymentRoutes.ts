@@ -6,6 +6,7 @@ import {
   entitlementFor,
   formatNaira,
   CURRENCY,
+  isValidPlanPaymentAmount,
   type Entitlement,
 } from "../lib/pricing.js";
 import { BOOKS } from "../data/mockData.js";
@@ -409,7 +410,7 @@ export function createPaymentRouter(): Router {
       // The charged amount is checked against the catalogue rather than
       // trusted. Without this, a transaction initialised at an old, lower
       // price would still unlock today's package.
-      if (tx.amount !== plan.amountKobo || tx.currency !== CURRENCY) {
+      if (!isValidPlanPaymentAmount(planCode, tx.amount) || tx.currency !== CURRENCY) {
         console.error(
           `Transaction ${reference} paid ${tx.amount} ${tx.currency}, expected ` +
             `${plan.amountKobo} ${CURRENCY} for ${plan.code}.`

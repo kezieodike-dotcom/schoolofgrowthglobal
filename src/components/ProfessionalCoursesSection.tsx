@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Award, ArrowRight } from 'lucide-react';
 import { PROFESSIONAL_COURSES, isProfessionalCourseId } from '../data/professionalCourses';
-import { FEATURED_SHORT_COURSES } from '../data/featuredShortCourses';
+import { FEATURED_SHORT_COURSES, HOMEPAGE_PROMO_REGULAR_FEES } from '../data/featuredShortCourses';
 import { PLANS, formatNaira } from '../lib/pricing';
 import { leadershipPurchaseFor, useEnrollment } from '../lib/useEnrollment';
 import { useLeadershipAvailability } from '../lib/useLeadershipAvailability';
@@ -41,6 +41,7 @@ export function ProfessionalCoursesSection({ ownedOnly = false, includeLeadershi
           const publishedPath = course.kind === 'leadership' ? leadership.available[course.id] : available[course.id];
           const target = purchase ? active ? publishedPath ?? course.detailsUrl : `/payment/callback?reference=${encodeURIComponent(purchase.reference)}` : course.kind === 'leadership' && priceConfirmed && publishedPath ? `/checkout/${course.id}` : course.detailsUrl;
           const moduleCount = course.moduleCount ?? leadership.outlines[course.id]?.length;
+          const regularPromoFee = includeLeadership && !ownedOnly ? HOMEPAGE_PROMO_REGULAR_FEES[course.id] : undefined;
           const action = purchase ? active ? 'Open course' : 'Restore access' : course.kind === 'leadership' ? priceConfirmed && publishedPath ? 'Enrol on course' : 'View course details' : 'Explore course';
           return <article key={course.id} data-professional-course={course.id} data-featured-course={course.id} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-white">
             <Link to={course.detailsUrl} aria-label={`Explore ${course.title}`} className="relative block overflow-hidden bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-amber-400">
@@ -52,7 +53,11 @@ export function ProfessionalCoursesSection({ ownedOnly = false, includeLeadershi
               <h3 className="mt-3 text-xl font-bold leading-snug sm:text-2xl"><Link to={course.detailsUrl} className="hover:text-amber-200">{course.title}</Link></h3>
               <p className="mb-7 mt-3 text-sm leading-7 text-slate-300">{course.summary}</p>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
-                <div><p className="text-xl font-bold text-white">{priceConfirmed ? formatNaira(PLANS[course.id].amountKobo) : 'Fee to be confirmed'}</p><p className="mt-1 text-xs text-slate-400">{purchase ? 'Payment verified' : priceConfirmed ? 'One-time course fee' : 'Enrolment opens after fee confirmation'}</p></div>
+                <div>
+                  {regularPromoFee && priceConfirmed && <p className="mb-1 text-xs font-medium text-slate-400">Regular price <span className="ml-1 line-through decoration-2">{formatNaira(regularPromoFee * 100)}</span></p>}
+                  <p className="text-xl font-bold text-white">{priceConfirmed ? formatNaira(PLANS[course.id].amountKobo) : 'Fee to be confirmed'}</p>
+                  <p className="mt-1 text-xs text-amber-300">{purchase ? 'Payment verified' : regularPromoFee ? 'Promo price · one-time fee' : priceConfirmed ? 'One-time course fee' : 'Enrolment opens after fee confirmation'}</p>
+                </div>
                 <Link to={target} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-400 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">{action} <span aria-hidden="true" className="ml-3">↗</span></Link>
               </div>
             </div>

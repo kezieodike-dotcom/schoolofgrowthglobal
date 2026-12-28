@@ -7,7 +7,7 @@ export const SPECIALIST_COURSES = [
   {
     id: 'ai-001', code: 'SGG-FAI-001', title: 'Introduction to Artificial Intelligence and Its Applications',
     shortTitle: 'Understand AI and apply it responsibly.', category: 'Artificial intelligence',
-    feeNaira, hours: '20–24 learning hours', moduleCount: 8, questionCount: 5,
+    feeNaira: 10_000, hours: '20–24 learning hours', moduleCount: 8, questionCount: 5,
     faculty: aiFaculty, schoolId: 'artificial-intelligence',
     assessmentDescription: 'Written knowledge assessment', applicationDescription: 'Workbook activities and AI use-case project',
     image: '/lessons/classrooms/module-8-10.jpg', alt: 'Nigerian technology instructor teaching adult learners in a bright computer laboratory',
@@ -18,7 +18,7 @@ export const SPECIALIST_COURSES = [
   {
     id: 'ai-002', code: 'SGG-FAI-002', title: 'Generative AI and Prompt Engineering',
     shortTitle: 'Turn clear instructions into useful AI workflows.', category: 'Generative AI & prompt engineering',
-    feeNaira, hours: '24–30 learning hours', moduleCount: 8, questionCount: 10,
+    feeNaira: 10_000, hours: '24–30 learning hours', moduleCount: 8, questionCount: 10,
     faculty: aiFaculty, schoolId: 'artificial-intelligence',
     assessmentDescription: 'Written knowledge assessment', applicationDescription: 'Prompt practice, output audit and applied project',
     image: '/lessons/classrooms/module-8-08.jpg', alt: 'African instructor guiding adult learners through digital learning in a bright training room',

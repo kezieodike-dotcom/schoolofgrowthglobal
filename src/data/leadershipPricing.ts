@@ -1,11 +1,11 @@
 // Individual NGN fees from the School of Leadership pricing recommendation.
 const catalogue = [
-  ['leadership-001', 'Foundations of Leadership', 15000],
+  ['leadership-001', 'Foundations of Leadership', 10000],
   ['leadership-002', 'Self-Leadership', 15000],
   ['leadership-003', 'Leadership Character', 15000],
   ['leadership-004', 'Visionary Leadership', 20000],
   ['leadership-005', 'Strategic Leadership', 25000],
-  ['leadership-006', 'People Management', 20000],
+  ['leadership-006', 'People Management', 10000],
   ['leadership-007', 'Team Building', 15000],
   ['leadership-008', 'Delegation and Task Management', 15000],
   ['leadership-009', 'Leadership Influence', 20000],
@@ -24,6 +24,7 @@ const catalogue = [
 export type LeadershipCourseId = typeof catalogue[number][0];
 
 const categories = {
+  10000: 'Leadership Promotion',
   15000: 'Leadership Foundation',
   20000: 'Professional Leadership',
   25000: 'Advanced Leadership',

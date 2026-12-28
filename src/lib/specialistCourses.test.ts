@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { PROFESSIONAL_COURSES, isProfessionalCourseId } from '../data/professionalCourses.js';
 import { ACADEMIC_COURSES } from './academicCatalogue.js';
-import { FEATURED_SHORT_COURSES } from '../data/featuredShortCourses.js';
+import { FEATURED_SHORT_COURSES, HOMEPAGE_PROMO_REGULAR_FEES } from '../data/featuredShortCourses.js';
 import { PLANS, entitlementFor, hasMentorshipAccess } from './pricing.js';
 
 const ids = ['ai-001', 'ai-002', 'governance-001', 'governance-005', 'governance-013', 'governance-014', 'governance-015'];
@@ -23,11 +23,15 @@ test('seven distinct manuscripts join the existing paid catalogue under the corr
   assert.equal(new Set(PROFESSIONAL_COURSES.map(course => course.id)).size, PROFESSIONAL_COURSES.length);
 });
 
-test('adding courses preserves homepage priorities and existing purchase terms', () => {
+test('featured courses follow the homepage order and retain the correct purchase terms', () => {
   assert.deepEqual(FEATURED_SHORT_COURSES.slice(0, 6).map(course => course.id), [
-    'leadership-001', 'customer-relationship-service-excellence', 'professional-ethics-workplace-integrity',
-    'leadership-005', 'leadership-006', 'leadership-004',
+    'ai-002', 'leadership-001', 'ai-001', 'leadership-006',
+    'customer-relationship-service-excellence', 'professional-ethics-workplace-integrity',
   ]);
+  for (const id of ['ai-002', 'leadership-001', 'ai-001', 'leadership-006'] as const) {
+    assert.equal(PLANS[id].amountKobo, 1_000_000);
+    assert.equal(HOMEPAGE_PROMO_REGULAR_FEES[id], 15_000);
+  }
   for (const id of ['customer-relationship-service-excellence', 'professional-ethics-workplace-integrity'] as const) {
     assert.equal(PLANS[id].amountKobo, 250_000);
   }
@@ -35,7 +39,7 @@ test('adding courses preserves homepage priorities and existing purchase terms',
     assert.ok(isProfessionalCourseId(id));
     const plan = PLANS[id];
     assert.equal(plan.kind, 'individual-course');
-    assert.equal(plan.amountKobo, 1_500_000);
+    assert.equal(plan.amountKobo, course.feeNaira * 100);
     const entitlement = entitlementFor(plan, { reference: 'isolated-course-fixture', email: 'buyer@example.test' });
     assert.deepEqual(entitlement.levels, []);
     assert.equal(hasMentorshipAccess([entitlement]), false);

@@ -667,6 +667,22 @@ export const PLANS: Record<PlanCode, Plan> = {
   },
 };
 
+// Keep verification compatible with checkouts started immediately before a
+// published promotion, while new checkouts use the current catalogue price.
+const PREVIOUS_COURSE_FEES_KOBO: Partial<Record<PlanCode, readonly number[]>> = {
+  'ai-002': [1_500_000],
+  'leadership-001': [1_500_000],
+  'ai-001': [1_500_000],
+  'leadership-006': [1_500_000, 2_000_000],
+};
+
+export function isValidPlanPaymentAmount(code: PlanCode, amountKobo: number): boolean {
+  const currentAmount = PLANS[code].amountKobo;
+  return Number.isSafeInteger(currentAmount) && currentAmount > 0 && (
+    amountKobo === currentAmount || (PREVIOUS_COURSE_FEES_KOBO[code]?.includes(amountKobo) ?? false)
+  );
+}
+
 export const PACKAGES: Plan[] = [PLANS.mini, PLANS.medium, PLANS.maxi, PLANS.premium];
 
 export const COURSE_INTENSIVES: Plan[] = [
