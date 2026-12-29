@@ -1,0 +1,51 @@
+export const AI_VIDEO_MODULES = [
+  { title: 'Foundations of AI Video Creation', description: 'Understand AI-assisted production, faceless formats, the end-to-end workflow and a practical beginner toolkit.' },
+  { title: 'Finding Your Niche and Creating Video Ideas', description: 'Choose an audience, research its needs and build a focused bank of useful, repeatable video ideas.' },
+  { title: 'AI Video Scripting and Storytelling', description: 'Turn researched ideas into strong hooks, clear scripts, scene plans and calls to action.' },
+  { title: 'AI Visual Generation and Scene Creation', description: 'Plan and create relevant images, generated clips and consistent visual sequences for each scene.' },
+  { title: 'AI Voiceovers, Narration and Audio Production', description: 'Prepare natural narration, choose an appropriate voice and balance voice, music and effects.' },
+  { title: 'Video Editing, Publishing and Growth', description: 'Edit a complete video, prepare platform versions, publish consistently and evaluate performance.' },
+] as const;
+
+export const AI_VIDEO_COURSE = {
+  id: 'ai-video-creation-faceless-content-production',
+  code: 'SGG-FAI-003',
+  title: 'AI Video Creation and Faceless Content Production',
+  shortTitle: 'Create useful videos without being on camera.',
+  category: 'AI video creation & digital content',
+  faculty: 'Faculty of Digital Technology, Artificial Intelligence and Innovation',
+  schoolId: 'artificial-intelligence',
+  feeNaira: 10000,
+  hours: '12–16 learning hours',
+  recommendedDuration: '14 days',
+  academicLevel: 'Beginner to Early Intermediate',
+  courseType: 'Professional Skills Development',
+  entryRequirements: [
+    'Basic computer or smartphone literacy',
+    'A smartphone, tablet or computer with internet access',
+    'A valid email address',
+    'Willingness to complete practical exercises',
+    'No previous video editing or AI experience required',
+  ],
+  award: 'School of Growth Global Professional Certificate in AI Video Creation & Faceless Content Production',
+  moduleCount: 6,
+  questionCount: 30,
+  assessmentDescription: 'Module knowledge checks and final review',
+  applicationDescription: 'Six practical exercises and a final video project',
+  image: '/courses/ai-generative-learning-v1.webp',
+  alt: 'Learners developing practical digital and AI skills in a professional learning environment',
+  summary: 'Plan, script, produce, edit and publish useful AI-assisted videos without appearing on camera. Build a repeatable, beginner-friendly workflow for educational, creator and business content across major social platforms.',
+  audience: 'Aspiring YouTube and TikTok creators, students, young professionals, small businesses, freelancers, entrepreneurs and anyone developing faceless content skills.',
+  outcomes: [
+    'Plan a practical AI-assisted video workflow from audience research to publishing',
+    'Choose a focused niche and develop useful, audience-centred video ideas',
+    'Write engaging scripts with clear hooks, storytelling and calls to action',
+    'Plan visual scenes and create or source suitable images and video clips',
+    'Produce clear narration and manage voice, music and sound effects',
+    'Edit, export and adapt a complete video for relevant platforms',
+    'Develop a consistent publishing plan and evaluate content performance',
+    'Present a complete faceless video project and responsible production choices',
+  ],
+} as const;
+
+export const AI_VIDEO_COURSE_URL = `/courses/${AI_VIDEO_COURSE.id}`;

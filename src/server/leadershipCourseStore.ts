@@ -57,7 +57,15 @@ export async function getPublishedLeadershipCourse(id: string): Promise<Leadersh
   }
   const response = await storage(`/object/authenticated/${LEADERSHIP_BUCKET}/${id}.json`);
   const course = await response.json();
-  if (response.status === 404 || String(course?.statusCode) === '404' || course?.error === 'not_found') return null;
+  if (response.status === 404 || String(course?.statusCode) === '404' || course?.error === 'not_found') {
+    // The newly bundled AI video course is shipped with the application so its
+    // course page and LMS can launch before a remote storage copy is provisioned.
+    if (id === 'ai-video-creation-faceless-content-production') {
+      const bundled = getLmsCourse(id);
+      return isReadyLeadershipCourse(id, bundled) ? bundled as LeadershipCourse : null;
+    }
+    return null;
+  }
   if (!response.ok) throw new Error(`Leadership storage read failed (${response.status})`);
   return isReadyLeadershipCourse(id, course) ? course as LeadershipCourse : null;
 }

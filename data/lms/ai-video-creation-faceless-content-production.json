@@ -1,0 +1,166 @@
+{
+  "id": "ai-video-creation-faceless-content-production",
+  "title": "AI Video Creation and Faceless Content Production",
+  "published": true,
+  "courseInformation": {
+    "institution": "School of Growth Global",
+    "school": "School of Artificial Intelligence & Future Skills",
+    "category": "Digital Technology, Artificial Intelligence and Innovation",
+    "level": "Beginner to Early Intermediate",
+    "courseType": "Professional Skills Development",
+    "delivery": "Online Self-Paced Learning",
+    "recommendedDuration": "14 days",
+    "estimatedLearningHours": "12–16 hours",
+    "assessment": "Quizzes, practical assignments and final capstone project",
+    "award": "School of Growth Global Professional Certificate in AI Video Creation & Faceless Content Production",
+    "entryRequirements": [
+      "Basic computer or smartphone literacy",
+      "A smartphone, tablet or computer with internet access",
+      "A valid email address",
+      "Willingness to complete practical exercises",
+      "No previous video editing or AI experience required"
+    ],
+    "learningMethod": "Follow lessons in sequence, practise each technique and complete the corresponding exercises before proceeding.",
+    "coursePhilosophy": "Learn the skill, practise the process, produce an output and demonstrate competence."
+  },
+  "modules": [
+    {
+      "id": "module-1",
+      "title": "Module 1 — Foundations of AI Video Creation",
+      "coreQuestion": "How can I create a clear, useful video without appearing on camera?",
+      "transformation": "AI awareness → production workflow → confident first plan",
+      "lessons": [
+        { "id": "video-module-1-lesson-1", "title": "1.1 Welcome and learning outcomes", "blocks": [
+          { "id": "video-m1-b1", "type": "reading", "content": "Welcome to AI Video Creation and Faceless Content Production. In this course you will build a practical workflow for planning, scripting, producing, editing and publishing videos with AI-assisted tools. You do not need to be a filmmaker or own a camera. You do need a connected phone, tablet or computer, a willingness to practise, and care for the audience you want to serve.\n\nBy the end of this module, you can explain AI-assisted video creation and faceless content, identify common formats, map the production stages, and select a small beginner toolkit that fits your device and budget." }
+        ] },
+        { "id": "video-module-1-lesson-2", "title": "1.2 AI-assisted and faceless video formats", "blocks": [
+          { "id": "video-m1-b2", "type": "reading", "content": "AI video creation uses artificial intelligence to support one or more production tasks: researching and outlining, scripting, generating or improving visuals, creating narration, captioning, editing and adapting a video. AI can speed up drafts and routine work; the creator remains responsible for accuracy, audience value, rights, disclosure and final quality.\n\nFaceless content communicates without requiring the creator to appear on screen. Formats include narrated explainers with illustrations, screen-recorded tutorials, animated stories, product demonstrations, text-led short videos, documentary-style sequences and educational videos using licensed stock footage. A faceless video still needs a distinctive point of view, a clear structure and purposeful visuals." },
+          { "id": "video-m1-b3", "type": "question", "content": "Reflection: Which two faceless formats fit your subject, audience and available device? What would make each format useful to viewers?" }
+        ] },
+        { "id": "video-module-1-lesson-3", "title": "1.3 The production workflow and starter toolkit", "blocks": [
+          { "id": "video-m1-b4", "type": "framework", "content": "Use this repeatable sequence: choose an audience and topic → research and verify → write the script → break it into scenes → source or create visuals → record or generate narration → edit and caption → review → export → publish → learn from results.\n\nStart with tools you can access and learn well. A writing assistant can support research and drafts; a design or image tool can create graphics; a stock library can supply licensed footage; a voice recorder or narration tool can provide audio; and a straightforward editor can assemble the video. Check current terms, costs, export limits and permitted use before relying on a tool. Do not subscribe to a collection of apps before you know the job each one will do." },
+          { "id": "video-m1-b5", "type": "assignment", "content": "Practical exercise: make a one-page production map for one video idea. Name the audience, intended benefit, format, tools already available, estimated runtime and the next action for each workflow stage. Keep the plan simple enough to complete this week." }
+        ] },
+        { "id": "video-module-1-lesson-4", "title": "1.4 Module check and completion standard", "blocks": [
+          { "id": "video-m1-b6", "type": "reflection", "content": "Knowledge check: What makes a video faceless? Name four stages where AI may assist. Why must a person review AI output? What is one reason to begin with a small toolkit?\n\nCompletion standard: explain the workflow in order and submit a realistic production map for a first video." }
+        ] }
+      ]
+    },
+    {
+      "id": "module-2",
+      "title": "Module 2 — Finding Your Niche and Creating Video Ideas",
+      "coreQuestion": "Who am I helping, and what do they need to understand or do?",
+      "transformation": "Broad interests → specific audience → useful ideas",
+      "lessons": [
+        { "id": "video-module-2-lesson-1", "title": "2.1 Choose an audience and a clear content promise", "blocks": [
+          { "id": "video-m2-b1", "type": "reading", "content": "A niche is a focused area where a creator can serve a recognisable audience with related content. A useful starting point combines a group of people, a need or interest, and the kind of help you can reliably provide. Examples might include simple digital skills for small business owners or study strategies for first-year students. These are starting hypotheses, not permanent labels.\n\nWrite an audience statement: “I make [kind of content] for [specific people] who want to [need or outcome].” Keep the promise narrow enough for a viewer to know why a video is relevant. Avoid promising results you cannot support." },
+          { "id": "video-m2-b2", "type": "activity", "content": "Exercise: draft three audience statements from your experience, interests or access to information. For each, list the audience’s likely questions and the evidence or expertise you can use to serve them responsibly." }
+        ] },
+        { "id": "video-module-2-lesson-2", "title": "2.2 Research audience needs and validate ideas", "blocks": [
+          { "id": "video-m2-b3", "type": "framework", "content": "Research questions before producing: What is the viewer trying to learn or solve? What do beginners misunderstand? What can be demonstrated clearly? Which claims need a credible source? What related videos already exist, and what useful gap can you fill? Use audience questions, comments, search suggestions, interviews and reputable publications as inputs. AI can cluster questions or suggest angles, but verify sources and factual claims yourself." },
+          { "id": "video-m2-b4", "type": "reading", "content": "Score each proposed idea for audience usefulness, clarity, evidence available, production effort and fit with your content promise. Prefer ideas that answer one specific question or help a viewer complete one task. Avoid copying another creator’s distinctive concept or using unverified claims as a hook." }
+        ] },
+        { "id": "video-module-2-lesson-3", "title": "2.3 Build a repeatable idea bank", "blocks": [
+          { "id": "video-m2-b5", "type": "framework", "content": "Organise ideas into a few content pillars, such as explain, demonstrate, compare, answer a common question and share a case example. For each idea record: working title, audience question, one-sentence promise, key points, sources to check, likely format and next production step. Group related videos into a series when the topics genuinely build on one another." },
+          { "id": "video-m2-b6", "type": "assignment", "content": "Practical exercise: create an idea bank of at least 12 topics across three content pillars. Select three ideas using your usefulness and effort criteria. Turn one into a short research brief with sources to verify." }
+        ] },
+        { "id": "video-module-2-lesson-4", "title": "2.4 Module check and completion standard", "blocks": [
+          { "id": "video-m2-b7", "type": "reflection", "content": "Knowledge check: What three parts make a useful audience statement? How can you validate a video idea? Why should AI-generated research leads be checked?\n\nCompletion standard: submit a clear content promise, three pillars, a 12-topic idea bank and one checked research brief." }
+        ] }
+      ]
+    },
+    {
+      "id": "module-3",
+      "title": "Module 3 — AI Video Scripting and Storytelling",
+      "coreQuestion": "How do I keep a viewer oriented, interested and moving toward a useful takeaway?",
+      "transformation": "Topic → structured story → production-ready script",
+      "lessons": [
+        { "id": "video-module-3-lesson-1", "title": "3.1 Shape the promise, hook and structure", "blocks": [
+          { "id": "video-m3-b1", "type": "reading", "content": "A video script is a guide to what the audience hears and sees. Start with one promise: what will the viewer understand or be able to do by the end? A hook should quickly establish a relevant question, problem, surprising fact or outcome without exaggerating. Then provide context, develop a small number of useful points, and close with a concise summary or next step." },
+          { "id": "video-m3-b2", "type": "framework", "content": "Simple explainer structure: hook → context → three clear points or steps → example → recap → relevant call to action. For a story: situation → challenge → decisions → outcome → lesson. Choose the structure that helps the audience follow the idea." }
+        ] },
+        { "id": "video-module-3-lesson-2", "title": "3.2 Use AI to draft and improve a script", "blocks": [
+          { "id": "video-m3-b3", "type": "reading", "content": "Give an AI assistant a specific brief: audience, purpose, verified source notes, tone, target length, format, required points and what to avoid. Ask for a draft or outline, then edit it in your own voice. Check facts, remove repetition, replace generic claims with concrete examples and make sure the script makes sense when read aloud. Do not include private or confidential material in a tool unless its handling is appropriate." },
+          { "id": "video-m3-b4", "type": "activity", "content": "Prompt practice: ask an AI assistant for two outlines for one researched topic. Compare clarity, audience fit, factual support and pacing. Keep the useful parts, verify claims and write a final outline yourself." }
+        ] },
+        { "id": "video-module-3-lesson-3", "title": "3.3 Write for voice and create a scene plan", "blocks": [
+          { "id": "video-m3-b5", "type": "framework", "content": "Write in short, speakable sentences. Define unfamiliar terms, use transitions, and mark pauses or emphasis where needed. Match each spoken section to a visual purpose: show the process, give an example, reveal a key word, or provide a brief visual reset. A scene plan can use columns for narration, visual, on-screen text, source or asset, and duration. Keep text on screen brief and readable." },
+          { "id": "video-m3-b6", "type": "assignment", "content": "Practical exercise: write a 60–90 second script with a clear hook, three useful points, an example and a closing action. Add a scene-by-scene visual plan. Read it aloud, remove awkward wording and check every factual statement." }
+        ] },
+        { "id": "video-module-3-lesson-4", "title": "3.4 Module check and completion standard", "blocks": [
+          { "id": "video-m3-b7", "type": "reflection", "content": "Knowledge check: What should a hook do? What audience and source details belong in a useful AI brief? Why read the script aloud?\n\nCompletion standard: submit a checked script and a scene plan where every scene supports the narration." }
+        ] }
+      ]
+    },
+    {
+      "id": "module-4",
+      "title": "Module 4 — AI Visual Generation and Scene Creation",
+      "coreQuestion": "What should the viewer see at each moment, and how can I create it responsibly?",
+      "transformation": "Script beats → visual direction → coherent asset sequence",
+      "lessons": [
+        { "id": "video-module-4-lesson-1", "title": "4.1 Match visuals to meaning", "blocks": [
+          { "id": "video-m4-b1", "type": "reading", "content": "Visuals should clarify, demonstrate or add context to the spoken message. They can include original images, diagrams, screen recordings, simple motion graphics, generated clips or appropriately licensed stock footage. Choose an asset because it helps explain a scene, not simply because it looks impressive. Use captions and on-screen text to support comprehension, not to repeat every spoken word." },
+          { "id": "video-m4-b2", "type": "framework", "content": "For each scene, identify the idea, the best visual form, the framing and movement, any text that must remain readable, and the source or creation method. Keep a consistent visual direction: palette, typography, subject treatment and transition style." }
+        ] },
+        { "id": "video-module-4-lesson-2", "title": "4.2 Generate and refine visual assets", "blocks": [
+          { "id": "video-m4-b3", "type": "reading", "content": "A useful image prompt describes the subject, setting, action, composition, lighting, mood, visual style and intended aspect ratio. Generate only what the scene needs. Review for errors, confusing details, unintended text, inconsistent people or objects and visual mismatches with your script. Revise a prompt or choose a different visual approach when the result does not communicate clearly." },
+          { "id": "video-m4-b4", "type": "reading", "content": "For consistent sequences, define a short visual guide and repeat stable details across prompts. Keep a simple asset log with file name, intended scene, source or generation tool, date and usage rights. Use licensed or original material. Do not present generated scenes as documentary evidence or imply that a real person endorsed something when they did not." }
+        ] },
+        { "id": "video-module-4-lesson-3", "title": "4.3 Assemble a visual sequence", "blocks": [
+          { "id": "video-m4-b5", "type": "activity", "content": "Practical exercise: use your Module 3 scene plan to create or source six visual assets. Arrange them in sequence and check that every image supports its narration, the look remains coherent and any stock or generated assets are recorded." },
+          { "id": "video-m4-b6", "type": "assignment", "content": "Submit a visual storyboard with six scenes. Include scene purpose, visual description, source or creation method, on-screen text and one quality or rights check for each scene." }
+        ] },
+        { "id": "video-module-4-lesson-4", "title": "4.4 Module check and completion standard", "blocks": [
+          { "id": "video-m4-b7", "type": "reflection", "content": "Knowledge check: Name four details that can improve an image prompt. What should an asset log record? How can you check that a visual does not mislead?\n\nCompletion standard: provide a coherent, rights-aware storyboard ready for editing." }
+        ] }
+      ]
+    },
+    {
+      "id": "module-5",
+      "title": "Module 5 — AI Voiceovers, Narration and Audio Production",
+      "coreQuestion": "How can I make narration and sound clear, natural and appropriate?",
+      "transformation": "Final script → intelligible narration → balanced soundtrack",
+      "lessons": [
+        { "id": "video-module-5-lesson-1", "title": "5.1 Prepare a voiceover script", "blocks": [
+          { "id": "video-m5-b1", "type": "reading", "content": "The final voiceover script should be accurate, concise and easy to speak. Check names, numbers and pronunciations. Add paragraph breaks and pauses. Decide where emphasis is useful and practise a short section before recording or generating the full narration. A natural delivery supports understanding; speed alone does not make a video engaging." },
+          { "id": "video-m5-b2", "type": "framework", "content": "A clean recording setup: quiet room → device or microphone positioned consistently → brief test recording → normal speaking distance → several short takes → listen back with headphones. Reduce background noise where practical and avoid aggressive processing that makes speech hard to hear." }
+        ] },
+        { "id": "video-module-5-lesson-2", "title": "5.2 Record or generate narration", "blocks": [
+          { "id": "video-m5-b3", "type": "reading", "content": "You can record your own narration or use a suitable synthetic voice. Choose a voice that fits the subject and audience, and review the tool’s current terms and permitted uses. Do not imitate a real person or use a voice that could mislead viewers about who is speaking. Listen for pronunciation, pacing, emphasis, unnatural pauses and errors before placing narration into the edit." },
+          { "id": "video-m5-b4", "type": "activity", "content": "Exercise: create a 20–30 second narration sample. Listen once for accuracy and once for comfort and pacing. Correct mispronunciations, breaths or pauses that interrupt meaning, then save the approved take." }
+        ] },
+        { "id": "video-module-5-lesson-3", "title": "5.3 Balance speech, music and effects", "blocks": [
+          { "id": "video-m5-b5", "type": "reading", "content": "Speech is usually the primary audio. Keep background music subtle enough that every word remains clear. Use sound effects only when they reinforce an action or transition. Check for abrupt cuts, clipping, silence, hum and volume changes across scenes. Use audio you created or have permission to use, and keep a record of its source and licence." },
+          { "id": "video-m5-b6", "type": "assignment", "content": "Practical exercise: prepare the approved narration for your project and assemble a simple audio timeline. Note any music or effects, their source and how you checked that speech remains intelligible." }
+        ] },
+        { "id": "video-module-5-lesson-4", "title": "5.4 Module check and completion standard", "blocks": [
+          { "id": "video-m5-b7", "type": "reflection", "content": "Knowledge check: What should you listen for in a generated voice? Why should background music sit below speech? What rights checks apply to music and voice tools?\n\nCompletion standard: submit clear narration and a balanced, rights-aware audio plan." }
+        ] }
+      ]
+    },
+    {
+      "id": "module-6",
+      "title": "Module 6 — Video Editing, Publishing and Growth",
+      "coreQuestion": "How do I turn the pieces into a polished video and improve through publishing?",
+      "transformation": "Assets and narration → finished video → sustainable publishing practice",
+      "lessons": [
+        { "id": "video-module-6-lesson-1", "title": "6.1 Edit for clarity and pacing", "blocks": [
+          { "id": "video-m6-b1", "type": "framework", "content": "Bring the project together in this order: place narration on the timeline → arrange visuals against the script → trim pauses and errors → add readable captions or key text → add restrained music and transitions → review the full video → export a test. Keep transitions consistent and remove visuals that do not help explain the message." },
+          { "id": "video-m6-b2", "type": "reading", "content": "Review on the device your audience may use. Confirm the opening quickly establishes the topic, captions are readable, text is spelled correctly, audio is even, the visual sequence matches the narration and the ending feels complete. Export settings depend on the platform and editor; check the current platform guidance before final delivery." }
+        ] },
+        { "id": "video-module-6-lesson-2", "title": "6.2 Publish consistently and learn from results", "blocks": [
+          { "id": "video-m6-b3", "type": "reading", "content": "Create a sustainable publishing rhythm that fits your time and resources. Prepare a title, description, thumbnail or cover, captions and a clear audience action. Adapt the format for the intended platform without changing the core facts or promise. Keep a simple calendar with idea, production status, target platform and publication date." },
+          { "id": "video-m6-b4", "type": "framework", "content": "After publishing, review a small set of signals: whether the intended viewers found the video, where attention dropped, whether viewers completed the intended action, what questions appeared and what you would change next time. Treat metrics as clues, not proof of why someone behaved a certain way. Use the learning to improve the next script or edit." }
+        ] },
+        { "id": "video-module-6-lesson-3", "title": "6.3 Ethical monetisation and professional services", "blocks": [
+          { "id": "video-m6-b5", "type": "reading", "content": "Video production skills can support business explainers, product demonstrations, educational series, editing services, script development and social content packages. Build a small portfolio that shows your process and finished work. Agree on audience, deliverables, revisions, deadlines, ownership and usage rights before taking on client work. Do not promise reach or income that cannot be guaranteed. Disclose relevant sponsorships and follow applicable platform and local requirements." },
+          { "id": "video-m6-b6", "type": "activity", "content": "Exercise: write a simple service offer for one kind of client. State the problem you help with, deliverables, what the client must provide, review limits and how success will be assessed." }
+        ] },
+        { "id": "video-module-6-lesson-4", "title": "6.4 Final capstone — Build your first faceless AI video project", "blocks": [
+          { "id": "video-m6-b7", "type": "assignment", "content": "Capstone submission: create one complete faceless video, preferably 60–180 seconds, for a clearly identified audience. Include (1) audience and content promise, (2) research brief and checked sources, (3) final script and scene plan, (4) visual assets and source log, (5) narration and audio plan, (6) edited and exported video, (7) proposed title, caption and platform, and (8) a short reflection on what you would improve.\n\nAssessment rubric (100 marks): audience focus and usefulness 15; research and accuracy 15; hook, structure and storytelling 15; visual relevance and consistency 15; narration and audio clarity 10; editing, captions and pacing 15; responsible use and asset records 10; reflection and next-step plan 5. A certificate recognises demonstrated work as well as lesson completion." },
+          { "id": "video-m6-b8", "type": "reflection", "content": "Final reflection: Which part of the workflow is now repeatable for you? Which production task needs more practice? What will you publish next, for whom, and when will you review the result?\n\nCourse completion standard: submit the capstone package and demonstrate a complete workflow from audience need to reviewed, ready-to-publish video." }
+        ] }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,20 @@ export function ProfessionalCourseView() {
         <h1 className="mt-3 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-4xl">{course.title}</h1>
         <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600">{course.summary}</p>
         <p className="mt-4 text-sm text-slate-500">{course.faculty}</p>
+        {course.academicLevel && <section className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5" aria-label="Course information">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-slate-800">Course information</h2>
+          <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+            <div><dt className="text-slate-500">Academic level</dt><dd className="mt-1 font-semibold">{course.academicLevel}</dd></div>
+            <div><dt className="text-slate-500">Course type</dt><dd className="mt-1 font-semibold">{course.courseType}</dd></div>
+            <div><dt className="text-slate-500">Recommended duration</dt><dd className="mt-1 font-semibold">{course.recommendedDuration}</dd></div>
+            <div><dt className="text-slate-500">Delivery</dt><dd className="mt-1 font-semibold">Online self-paced learning</dd></div>
+          </dl>
+          {course.entryRequirements?.length && <div className="mt-5 border-t border-slate-200 pt-4">
+            <h3 className="text-sm font-semibold">Entry requirements</h3>
+            <ul className="mt-2 grid gap-2 text-sm leading-6 text-slate-600 sm:grid-cols-2">{course.entryRequirements.map(item => <li key={item} className="flex gap-2"><span className="text-amber-700" aria-hidden="true">•</span>{item}</li>)}</ul>
+          </div>}
+          {course.award && <p className="mt-5 border-t border-slate-200 pt-4 text-sm leading-6"><span className="font-semibold">Award:</span> {course.award}</p>}
+        </section>}
         <section className="mt-10 border-t border-slate-200 pt-7">
           <h2 className="text-xl font-bold">What you will learn</h2>
           <ul className="mt-4 space-y-3">{course.outcomes.map(outcome => <li key={outcome} className="flex gap-3 text-sm leading-7 text-slate-700"><span aria-hidden="true" className="text-amber-700">✓</span>{outcome}</li>)}</ul>

@@ -11,7 +11,11 @@ coverage/
 # Mentor applications and approval decisions, written at runtime.
 # Real submitted data, not source — never commit it.
 /.data/
-/data/
+!/data/
+/data/*
+!/data/lms/
+/data/lms/*
+!/data/lms/ai-video-creation-faceless-content-production.json
 .vercel/
 
 ~$*

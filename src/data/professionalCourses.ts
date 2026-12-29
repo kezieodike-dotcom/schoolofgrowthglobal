@@ -1,5 +1,6 @@
 import { SPECIALIST_COURSES } from './specialistCourses.js';
 import { AI_GENERATIVE_COURSE } from './aiGenerativeCourse.js';
+import { AI_VIDEO_COURSE } from './aiVideoCourse.js';
 
 export interface ProfessionalCourse {
   id: string;
@@ -11,6 +12,11 @@ export interface ProfessionalCourse {
   schoolId: string;
   feeNaira: number;
   hours: string;
+  recommendedDuration?: string;
+  academicLevel?: string;
+  courseType?: string;
+  entryRequirements?: readonly string[];
+  award?: string;
   moduleCount: number;
   questionCount: number;
   assessmentDescription: string;
@@ -67,6 +73,7 @@ export const PROFESSIONAL_COURSES = [
   },
   ...SPECIALIST_COURSES,
   AI_GENERATIVE_COURSE,
+  AI_VIDEO_COURSE,
 ] as const satisfies readonly ProfessionalCourse[];
 
 export type ProfessionalCourseId = typeof PROFESSIONAL_COURSES[number]['id'];
