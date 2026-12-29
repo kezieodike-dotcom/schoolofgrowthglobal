@@ -5,7 +5,7 @@
   "functions": {
     "api/index.ts": {
       "maxDuration": 60,
-      "includeFiles": "data/lms/growth-foundation*.json"
+      "includeFiles": "data/lms/{growth-foundation*.json,ai-video-creation-faceless-content-production.json}"
     }
   },
   "rewrites": [
