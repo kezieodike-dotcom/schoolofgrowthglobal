@@ -47,3 +47,11 @@ test('legacy course school IDs still resolve to the approved school directory', 
   assert.equal(getCourseSchool({ schoolId: 'unrecognised', schoolName: 'Not an approved school' }), undefined);
   assert.deepEqual(COURSES.map(course => course.id), originalIds);
 });
+
+test('the AI video course appears under the approved School of Artificial Intelligence', async () => {
+  const { getAcademicCourse } = await import('./academicCatalogue.js');
+  const course = getAcademicCourse('AI Video Creation and Faceless Content Production');
+  assert.equal(course?.schoolId, 'artificial-intelligence');
+  assert.equal(course?.courseId, 'ai-video-creation-faceless-content-production');
+  assert.equal(course?.href, '/courses/ai-video-creation-faceless-content-production');
+});
